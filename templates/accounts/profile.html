@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}{{ profile_user.username }} — LITReview{% endblock %}
+{% block content %}
+  <span class="eyebrow">Profile</span>
+  <h1>{{ profile_user.username }}</h1>
+
+  {% if not is_own_profile and user.is_authenticated %}
+    {% if is_following %}
+      <form method="post" action="{% url 'unfollow-user' username=profile_user.username %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-outline btn-sm">Unfollow</button>
+      </form>
+    {% else %}
+      <form method="post" action="{% url 'follow-user' username=profile_user.username %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-primary btn-sm">Follow</button>
+      </form>
+    {% endif %}
+  {% endif %}
+
+  {% if is_own_profile %}
+    <div class="tabs">
+      <span><span class="count">{{ following|length }}</span> following</span>
+      <span><span class="count">{{ followers|length }}</span> followers</span>
+    </div>
+  {% endif %}
+
+  <h2>Books added</h2>
+  {% if books %}
+    <div class="book-grid">
+      {% for book in books %}
+        <a class="book-tile" href="{{ book.get_absolute_url }}">
+          {% if book.cover %}
+            <img src="{{ book.cover.url }}" alt="Cover of {{ book.title }}">
+          {% else %}
+            <div class="book-cover-placeholder">{{ book.title|slice:":1" }}</div>
+          {% endif %}
+          <h3>{{ book.title }}</h3>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state"><p>No books added yet.</p></div>
+  {% endif %}
+
+  <h2>Reviews</h2>
+  {% if reviews %}
+    {% for review in reviews %}
+      <div class="card review-card">
+        <div class="review-meta">
+          <a href="{{ review.book.get_absolute_url }}">{{ review.book.title }}</a>
+          <span class="stamp">{{ review.rating }}/5</span>
+          <span>{{ review.time_created|date:"M j, Y" }}</span>
+        </div>
+        <h3>{{ review.headline }}</h3>
+        {% if review.body %}<p>{{ review.body }}</p>{% endif %}
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state"><p>No reviews yet.</p></div>
+  {% endif %}
+{% endblock %}

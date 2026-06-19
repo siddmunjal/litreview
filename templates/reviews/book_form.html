@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Add a book — LITReview{% endblock %}
+{% block content %}
+  <h1>Add a book</h1>
+  <div class="card" style="max-width:520px;">
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.help_text %}<p class="help-text">{{ field.help_text }}</p>{% endif %}
+          {% if field.errors %}<ul class="errorlist">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+      {% endfor %}
+      <button type="submit" class="btn btn-primary">Add book</button>
+    </form>
+  </div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Find users — LITReview{% endblock %}
+{% block content %}
+  <h1>Find users to follow</h1>
+  <form method="get" class="search-bar">
+    {{ form.query }}
+    <button type="submit" class="btn btn-primary">Search</button>
+  </form>
+
+  {% if form.is_bound %}
+    <h2>Results</h2>
+    {% if results %}
+      <ul class="user-list">
+        {% for u in results %}
+          <li>
+            <a href="{% url 'user-detail' username=u.username %}">{{ u.username }}</a>
+            {% if u.pk in following_ids %}
+              <form method="post" action="{% url 'unfollow-user' username=u.username %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline btn-sm">Unfollow</button>
+              </form>
+            {% else %}
+              <form method="post" action="{% url 'follow-user' username=u.username %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-primary btn-sm">Follow</button>
+              </form>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="empty-state"><p>No users matched “{{ form.cleaned_data.query }}”.</p></div>
+    {% endif %}
+  {% endif %}
+
+  <h2>People you follow ({{ following|length }})</h2>
+  {% if following %}
+    <ul class="user-list">
+      {% for u in following %}
+        <li><a href="{% url 'user-detail' username=u.username %}">{{ u.username }}</a></li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="empty-state"><p>You aren't following anyone yet.</p></div>
+  {% endif %}
+
+  <h2>Your followers ({{ followers|length }})</h2>
+  {% if followers %}
+    <ul class="user-list">
+      {% for u in followers %}
+        <li><a href="{% url 'user-detail' username=u.username %}">{{ u.username }}</a></li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="empty-state"><p>No one follows you yet.</p></div>
+  {% endif %}
+{% endblock %}

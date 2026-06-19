@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }} — LITReview{% endblock %}
+{% block content %}
+  <div class="book-layout">
+    <div class="cover-col">
+      {% if book.cover %}
+        <img src="{{ book.cover.url }}" alt="Cover of {{ book.title }}">
+      {% else %}
+        <div class="book-cover-placeholder">{{ book.title|slice:":1" }}</div>
+      {% endif %}
+    </div>
+    <div class="info-col">
+      <h1>{{ book.title }}</h1>
+      {% if book.author %}<p class="author">by {{ book.author }}</p>{% endif %}
+      {% if book.average_rating %}<span class="stamp">{{ book.average_rating }}/5 avg</span>{% endif %}
+      {% if book.description %}<p>{{ book.description }}</p>{% endif %}
+      {% if user.is_authenticated %}
+        <p><a class="btn btn-primary" href="{% url 'review-create' pk=book.pk %}">Post a review</a></p>
+      {% else %}
+        <p class="help-text"><a href="{% url 'login' %}">Log in</a> to post a review.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <h2>Reviews ({{ reviews|length }})</h2>
+  {% if reviews %}
+    {% for review in reviews %}
+      <div class="card review-card" id="review-{{ review.pk }}">
+        <div class="review-meta">
+          <a class="username" href="{% url 'user-detail' username=review.user.username %}">{{ review.user.username }}</a>
+          <span class="stamp">{{ review.rating }}/5</span>
+          <span>{{ review.time_created|date:"M j, Y" }}</span>
+        </div>
+        <h3>{{ review.headline }}</h3>
+        {% if review.body %}<p>{{ review.body }}</p>{% endif %}
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state"><p>No reviews yet. Be the first to write one.</p></div>
+  {% endif %}
+{% endblock %}

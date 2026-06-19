@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}LITReview{% endblock %}
+{% block content %}
+  {% if is_feed %}
+    <span class="eyebrow">Your feed</span>
+    <h1>Reviews from people you follow</h1>
+    {% if reviews %}
+      {% for review in reviews %}
+        <div class="card review-card" id="review-{{ review.pk }}">
+          <div class="review-meta">
+            <span class="username">{{ review.user.username }}</span>
+            reviewed
+            <a href="{{ review.book.get_absolute_url }}">{{ review.book.title }}</a>
+            <span class="stamp">{{ review.rating }}/5</span>
+            <span>{{ review.time_created|date:"M j, Y" }}</span>
+          </div>
+          <h3>{{ review.headline }}</h3>
+          {% if review.body %}<p>{{ review.body }}</p>{% endif %}
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="empty-state">
+        <p>No reviews yet from people you follow.</p>
+        <a class="btn btn-outline" href="{% url 'follow-search' %}">Find users to follow</a>
+      </div>
+    {% endif %}
+  {% else %}
+    <span class="eyebrow">Welcome</span>
+    <h1>Discover what readers are saying</h1>
+    <p>LITReview is a community for sharing reviews of the books and articles you read. Sign up to follow other readers and build your own feed.</p>
+    <p><a class="btn btn-primary" href="{% url 'signup' %}">Sign up</a> <a class="btn btn-outline" href="{% url 'login' %}">Log in</a></p>
+
+    <h2>Recently added books</h2>
+    {% if recent_books %}
+      <div class="book-grid">
+        {% for book in recent_books %}
+          <a class="book-tile" href="{{ book.get_absolute_url }}">
+            {% if book.cover %}
+              <img src="{{ book.cover.url }}" alt="Cover of {{ book.title }}">
+            {% else %}
+              <div class="book-cover-placeholder">{{ book.title|slice:":1" }}</div>
+            {% endif %}
+            <h3>{{ book.title }}</h3>
+            {% if book.author %}<p class="author">{{ book.author }}</p>{% endif %}
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state"><p>No books have been added yet.</p></div>
+    {% endif %}
+  {% endif %}
+{% endblock %}

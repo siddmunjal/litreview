@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Find a book — LITReview{% endblock %}
+{% block content %}
+  <h1>Find a book</h1>
+  <form method="get" class="search-bar">
+    {{ form.query }}
+    <button type="submit" class="btn btn-primary">Search</button>
+  </form>
+
+  {% if form.is_bound %}
+    {% if results %}
+      <div class="book-grid">
+        {% for book in results %}
+          <a class="book-tile" href="{{ book.get_absolute_url }}">
+            {% if book.cover %}
+              <img src="{{ book.cover.url }}" alt="Cover of {{ book.title }}">
+            {% else %}
+              <div class="book-cover-placeholder">{{ book.title|slice:":1" }}</div>
+            {% endif %}
+            <h3>{{ book.title }}</h3>
+            {% if book.author %}<p class="author">{{ book.author }}</p>{% endif %}
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state"><p>No books matched “{{ form.cleaned_data.query }}”.</p></div>
+    {% endif %}
+  {% endif %}
+{% endblock %}

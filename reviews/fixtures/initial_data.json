@@ -1,0 +1,214 @@
+[
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$720000$w0l6uRzBJedBTRcgIZnDdq$tlr38uV8TjKHyxxQEqCt2BBK6W9kyBHBMfsQIWF7tXA=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "alice",
+    "first_name": "",
+    "last_name": "",
+    "email": "alice@example.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-06-19T02:32:58.203Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$720000$rA5GTbO7mREjfgPONsAnrL$+K6YV6+zQUBdO3xLGeuCumMxNrM1V4NJJOVPha9vyKU=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "ben",
+    "first_name": "",
+    "last_name": "",
+    "email": "ben@example.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-06-19T02:32:58.641Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 3,
+  "fields": {
+    "password": "pbkdf2_sha256$720000$CurCJ9XB42sLcJyKWQoB5Z$bykPy4zRWCmI5YZmT9jVxBEBD4EL99NdLCd4hOsKC6Y=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "camille",
+    "first_name": "",
+    "last_name": "",
+    "email": "camille@example.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-06-19T02:32:59.070Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 4,
+  "fields": {
+    "password": "pbkdf2_sha256$720000$5iICJGAo1omzRFEDIZJ8cA$MXe1WpwVqhKLVnzoOogRV4SrFHGystJR69Hfu/g/7T8=",
+    "last_login": null,
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "",
+    "last_name": "",
+    "email": "admin@litreview.test",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-06-19T02:33:04.103Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.userfollows",
+  "pk": 1,
+  "fields": {
+    "user": 1,
+    "followed_user": 2
+  }
+},
+{
+  "model": "accounts.userfollows",
+  "pk": 2,
+  "fields": {
+    "user": 1,
+    "followed_user": 3
+  }
+},
+{
+  "model": "accounts.userfollows",
+  "pk": 3,
+  "fields": {
+    "user": 2,
+    "followed_user": 3
+  }
+},
+{
+  "model": "accounts.userfollows",
+  "pk": 4,
+  "fields": {
+    "user": 3,
+    "followed_user": 1
+  }
+},
+{
+  "model": "reviews.book",
+  "pk": 1,
+  "fields": {
+    "title": "Dune",
+    "author": "Frank Herbert",
+    "description": "A desert planet, a noble family, and a prophecy centuries in the making.",
+    "cover": "",
+    "created_by": 1,
+    "time_created": "2026-06-19T02:32:59.496Z"
+  }
+},
+{
+  "model": "reviews.book",
+  "pk": 2,
+  "fields": {
+    "title": "The Left Hand of Darkness",
+    "author": "Ursula K. Le Guin",
+    "description": "An envoy navigates a world without fixed gender on a planet locked in ice.",
+    "cover": "",
+    "created_by": 2,
+    "time_created": "2026-06-19T02:32:59.500Z"
+  }
+},
+{
+  "model": "reviews.book",
+  "pk": 3,
+  "fields": {
+    "title": "Borges: Collected Fictions",
+    "author": "Jorge Luis Borges",
+    "description": "Labyrinths, libraries, and mirrors — short fictions that fold back on themselves.",
+    "cover": "",
+    "created_by": 3,
+    "time_created": "2026-06-19T02:32:59.504Z"
+  }
+},
+{
+  "model": "reviews.book",
+  "pk": 4,
+  "fields": {
+    "title": "Invisible Cities",
+    "author": "Italo Calvino",
+    "description": "Marco Polo describes fifty-five imaginary cities to Kublai Khan.",
+    "cover": "",
+    "created_by": 1,
+    "time_created": "2026-06-19T02:32:59.508Z"
+  }
+},
+{
+  "model": "reviews.review",
+  "pk": 1,
+  "fields": {
+    "book": 1,
+    "user": 1,
+    "rating": 5,
+    "headline": "A masterpiece of world-building",
+    "body": "Herbert balances politics, ecology, and myth without ever losing the plot.",
+    "time_created": "2026-06-19T02:32:59.512Z"
+  }
+},
+{
+  "model": "reviews.review",
+  "pk": 2,
+  "fields": {
+    "book": 1,
+    "user": 2,
+    "rating": 4,
+    "headline": "Dense but rewarding",
+    "body": "Took me a while to get into the terminology, but it pays off.",
+    "time_created": "2026-06-19T02:32:59.515Z"
+  }
+},
+{
+  "model": "reviews.review",
+  "pk": 3,
+  "fields": {
+    "book": 2,
+    "user": 3,
+    "rating": 5,
+    "headline": "Still ahead of its time",
+    "body": "Le Guin's central conceit feels more relevant with every reread.",
+    "time_created": "2026-06-19T02:32:59.519Z"
+  }
+},
+{
+  "model": "reviews.review",
+  "pk": 4,
+  "fields": {
+    "book": 2,
+    "user": 1,
+    "rating": 4,
+    "headline": "Slow start, strong finish",
+    "body": "The journey across the ice is where the book really earns its ending.",
+    "time_created": "2026-06-19T02:32:59.523Z"
+  }
+},
+{
+  "model": "reviews.review",
+  "pk": 5,
+  "fields": {
+    "book": 3,
+    "user": 2,
+    "rating": 5,
+    "headline": "Short stories that outlast long novels",
+    "body": "Every piece rewards a second reading.",
+    "time_created": "2026-06-19T02:32:59.527Z"
+  }
+}
+]
