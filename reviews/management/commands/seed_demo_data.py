@@ -34,7 +34,8 @@ class Command(BaseCommand):
             ('The Left Hand of Darkness', 'Ursula K. Le Guin',
              'An envoy navigates a world without fixed gender on a planet locked in ice.', 'ben'),
             ('Borges: Collected Fictions', 'Jorge Luis Borges',
-             'Labyrinths, libraries, and mirrors — short fictions that fold back on themselves.', 'camille'),
+             'Labyrinths, libraries, and mirrors — short fictions that fold back on themselves.',
+             'camille'),
             ('Invisible Cities', 'Italo Calvino',
              'Marco Polo describes fifty-five imaginary cities to Kublai Khan.', 'alice'),
         ]

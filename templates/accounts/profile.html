@@ -48,7 +48,7 @@
     {% for review in reviews %}
       <div class="card review-card">
         <div class="review-meta">
-          <a href="{{ review.book.get_absolute_url }}">{{ review.book.title }}</a>
+          <a href="{{ review.get_absolute_url }}">{{ review.book.title }}</a>
           <span class="stamp">{{ review.rating }}/5</span>
           <span>{{ review.time_created|date:"M j, Y" }}</span>
         </div>
