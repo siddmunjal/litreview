@@ -106,6 +106,3 @@ media/covers/         # Uploaded book cover images (created at runtime)
   for production deployment.
 - `DEBUG = True` and `ALLOWED_HOSTS = ['*']` in `litreview_project/settings.py`
   are appropriate for local testing only.
-- The UI follows the functional requirements in the wireframes provided by
-  the design team; visual styling choices (color, type, spacing) were made
-  within the bounds of those requirements without affecting functionality.
